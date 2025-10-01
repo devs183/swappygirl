@@ -1,0 +1,70 @@
+#!/bin/bash
+
+# Face Swap Telegram Bot - Complete GCP Ubuntu Deployment Script
+# Bot: @Faceswap699bot
+# Run this script on a fresh Ubuntu 20.04+ GCP instance
+
+set -e  # Exit on any error
+
+# ============================================================================
+# CONFIGURATION VARIABLES - UPDATED WITH YOUR BOT DETAILS
+# ============================================================================
+
+# Telegram Bot Configuration - YOUR ACTUAL BOT
+export BOT_TOKEN="8474219945:AAGbINxcUkP10455gISHFk8n1L1fo0lG5ns"
+export BOT_NAME="Faceswap699bot"
+export BOT_USERNAME="Faceswap699bot"
+
+# GCP Configuration - UPDATE THESE WITH YOUR PREFERENCES
+export PROJECT_ID="YOUR_PROJECT_ID"     # Replace with your actual GCP project ID
+export ZONE="us-central1-a"             # Replace with your preferred zone
+export INSTANCE_NAME="faceswap-server"  # Server instance name
+
+# Application Configuration
+export APP_DIR="/opt/face-swap-bot"
+export SERVICE_USER="botuser"
+export PYTHON_VERSION="3.10"
+
+# ============================================================================
+# SYSTEM SETUP AND DEPENDENCIES
+# ============================================================================
+
+echo "🚀 Starting Face Swap Bot Deployment for @$BOT_USERNAME..."
+echo "📅 $(date)"
+echo "🤖 Bot URL: https://t.me/$BOT_USERNAME"
+
+# Update system packages
+echo "📦 Updating system packages..."
+sudo apt-get update -y
+sudo apt-get upgrade -y
+
+# Install system dependencies
+echo "🔧 Installing system dependencies..."
+sudo apt-get install -y \
+    python3.10 \
+    python3.10-venv \
+    python3.10-dev \
+    python3-pip \
+    git \
+    wget \
+    curl \
+    build-essential \
+    cmake \
+    pkg-config \
+    libx11-dev \
+    libatlas-base-dev \
+    libgtk-3-dev \
+    libboost-python-dev \
+    libopencv-dev \
+    python3-opencv \
+    ffmpeg \
+    libsm6 \
+    libxext6 \
+    libfontconfig1 \
+    libxrender1 \
+    libgl1-mesa-glx \
+    libegl1-mesa \
+    libxrandr2 \
+    libxss1 \
+    libxcursor1 \
+    libxcomposite1 \
